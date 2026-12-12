@@ -9,6 +9,9 @@
 <meta property="og:description" content="Cloud operations engineer (AWS/Azure, Kubernetes, Terraform, CI/CD) and NLP/ML researcher with peer-reviewed publications. Based in Tottori, Japan.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1220'/%3E%3Ctext x='50' y='66' font-size='46' font-family='Arial,sans-serif' font-weight='700' fill='%2338bdf8' text-anchor='middle'%3ERH%3C/text%3E%3C/svg%3E">
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();
+</script>
 <style>
 :root{
   --bg:#070d1a; --bg2:#0b1220; --card:#0f1a2e; --card2:#122036;
@@ -16,7 +19,34 @@
   --accent:#38bdf8; --accent2:#818cf8; --accent3:#34d399;
   --grad:linear-gradient(92deg,#38bdf8,#818cf8 55%,#c084fc);
   --radius:18px; --max:1120px;
+  --nav-bg:rgba(7,13,26,.82); --nav-panel:#0b1526;
+  --role:#c7d6f2; --badge-bg:rgba(11,18,32,.94); --badge-text:#c7d6f2;
+  --when-text:#a5c8f5; --tag-text:#b9cdf0; --flow-text:#bfe3fd;
+  --surface-soft:rgba(255,255,255,.035); --chip-bg:rgba(255,255,255,.045);
+  --shadow:0 12px 30px rgba(0,0,0,.45); --panel-shadow:0 24px 50px rgba(0,0,0,.5);
+  color-scheme:dark;
 }
+[data-theme="light"]{
+  --bg:#f3f6fc; --bg2:#e9eff9; --card:#ffffff; --card2:#f7faff;
+  --line:rgba(15,45,90,.15); --text:#0e1d33; --muted:#3f546f; --faint:#5d718c;
+  --accent:#0369a1; --accent2:#4f46e5; --accent3:#047857;
+  --grad:linear-gradient(92deg,#0284c7,#6366f1 55%,#9333ea);
+  --nav-bg:rgba(248,251,255,.88); --nav-panel:#ffffff;
+  --role:#27405f; --badge-bg:rgba(255,255,255,.96); --badge-text:#1d3552;
+  --when-text:#075985; --tag-text:#3730a3; --flow-text:#075985;
+  --surface-soft:rgba(15,45,90,.045); --chip-bg:rgba(15,45,90,.05);
+  --shadow:0 12px 30px rgba(30,60,110,.18); --panel-shadow:0 24px 50px rgba(30,60,110,.22);
+  color-scheme:light;
+}
+[data-theme="light"] .glow{background:
+  radial-gradient(720px 420px at 12% -6%,rgba(56,189,248,.20),transparent 62%),
+  radial-gradient(680px 420px at 92% 4%,rgba(129,140,248,.18),transparent 62%),
+  radial-gradient(760px 520px at 50% 112%,rgba(52,211,153,.14),transparent 62%)}
+[data-theme="light"] .logo-mark,[data-theme="light"] .btn-primary{color:#fff}
+[data-theme="light"] .photo-card::before{opacity:.20}
+[data-theme="light"] .photo-card img{border-color:rgba(15,45,90,.22)}
+[data-theme="light"] .contact-card{background:linear-gradient(150deg,rgba(56,189,248,.16),rgba(129,140,248,.13) 55%,rgba(52,211,153,.12));border-color:rgba(2,132,199,.35)}
+body,nav,.card,.job-card,.skill-card,.proj,.stat,.chip,.tag,.when,.photo-badge{transition:background-color .25s ease,color .25s ease,border-color .25s ease}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.65;overflow-x:hidden}
@@ -31,17 +61,39 @@ a:hover{text-decoration:underline}
   radial-gradient(760px 520px at 50% 112%,rgba(52,211,153,.08),transparent 62%)}
 main,header,footer{position:relative;z-index:1}
 /* nav */
-nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,13,26,.78);border-bottom:1px solid var(--line)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:var(--nav-bg);border-bottom:1px solid var(--line)}
 .nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px;color:var(--text)}
 .logo:hover{text-decoration:none}
 .logo-mark{width:38px;height:38px;border-radius:11px;background:var(--grad);display:grid;place-items:center;color:#06101f;font-size:15px;font-weight:900}
-.nav-links{display:flex;gap:26px;font-size:14.5px;font-weight:600}
-.nav-links a{color:var(--muted)}
-.nav-links a:hover{color:var(--text);text-decoration:none}
-.nav-cta{border:1px solid rgba(56,189,248,.5);color:var(--accent)!important;padding:7px 16px;border-radius:999px}
-.nav-cta:hover{background:rgba(56,189,248,.12)}
-@media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+.nav-links{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:600;margin-left:auto}
+.nav-links a{color:var(--muted);padding:8px 11px;border-radius:999px;white-space:nowrap;transition:color .18s,background .18s}
+.nav-links a:hover{color:var(--text);background:var(--surface-soft);text-decoration:none}
+.nav-links a.active{color:var(--accent);background:rgba(56,189,248,.13)}
+.nav-links a.nav-cta{border:1px solid rgba(56,189,248,.55);color:var(--accent);padding:7px 17px;margin-left:8px}
+.nav-links a.nav-cta:hover,.nav-links a.nav-cta.active{background:rgba(56,189,248,.16);color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.theme-toggle{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-soft);color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.18s}
+.theme-toggle:hover{color:var(--accent);border-color:rgba(56,189,248,.55);transform:translateY(-1px)}
+.theme-toggle svg{width:19px;height:19px}
+.theme-toggle .icon-sun{display:none}
+[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+.menu-btn{display:none;width:42px;height:42px;flex:0 0 42px;border-radius:12px;border:1px solid var(--line);background:var(--surface-soft);cursor:pointer;place-items:center;padding:0}
+.menu-btn span{display:block;width:20px;height:2px;border-radius:2px;background:var(--text);margin:2.6px auto;transition:transform .25s,opacity .2s}
+.menu-btn.open span:nth-child(1){transform:translateY(7.2px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+section[id]{scroll-margin-top:86px}
+@media(max-width:980px){
+  .menu-btn{display:grid}
+  .nav-links{position:absolute;top:calc(100% + 10px);left:14px;right:14px;margin:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;background:var(--nav-panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--panel-shadow);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s}
+  .nav-links.open{opacity:1;visibility:visible;transform:none}
+  .nav-links a{padding:12px 15px;border-radius:12px;font-size:15.5px}
+  .nav-links a.nav-cta{margin:6px 0 0;text-align:center;padding:12px 15px}
+}
+@media(max-width:480px){.logo{font-size:14.5px}.logo-mark{width:34px;height:34px}.nav-in{padding:12px 16px}}
 /* hero */
 .hero{padding:84px 0 70px}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:52px;align-items:center}
@@ -51,23 +103,23 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.55)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 h1{font-size:clamp(40px,6.2vw,66px);line-height:1.06;font-weight:850;letter-spacing:-.02em;margin:22px 0 8px}
 h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.role{font-size:clamp(18px,2.6vw,23px);font-weight:650;color:#c7d6f2;margin-bottom:18px}
+.role{font-size:clamp(18px,2.6vw,23px);font-weight:650;color:var(--role);margin-bottom:18px}
 .lede{color:var(--muted);font-size:17px;max-width:600px}
 .lede strong{color:var(--text)}
 .hero-btns{display:flex;flex-wrap:wrap;gap:13px;margin:30px 0 26px}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:13px;font-weight:750;font-size:15px;transition:transform .18s,box-shadow .18s}
 .btn:hover{text-decoration:none;transform:translateY(-2px)}
 .btn-primary{background:var(--grad);color:#06101f;box-shadow:0 10px 28px rgba(56,140,248,.32)}
-.btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:var(--surface-soft)}
 .btn-ghost:hover{border-color:rgba(56,189,248,.55)}
 .socials{display:flex;gap:11px;flex-wrap:wrap}
-.socials a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);background:rgba(255,255,255,.03);transition:.18s}
+.socials a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted);background:var(--surface-soft);transition:.18s}
 .socials a:hover{color:var(--accent);border-color:rgba(56,189,248,.55);transform:translateY(-2px);text-decoration:none}
 .socials svg{width:19px;height:19px;fill:currentColor}
 .photo-card{position:relative;justify-self:center;width:min(340px,86vw)}
 .photo-card::before{content:"";position:absolute;inset:-14px;border-radius:30px;background:var(--grad);opacity:.28;filter:blur(26px)}
 .photo-card img{position:relative;width:100%;aspect-ratio:4/4.55;object-fit:cover;object-position:top center;border-radius:24px;border:1px solid rgba(148,184,255,.35);display:block}
-.photo-badge{position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;white-space:nowrap;background:rgba(11,18,32,.94);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:700;color:#c7d6f2;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.photo-badge{position:absolute;left:50%;transform:translateX(-50%);bottom:-18px;white-space:nowrap;background:var(--badge-bg);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:700;color:var(--badge-text);box-shadow:var(--shadow)}
 .photo-badge span{color:var(--accent3)}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:74px}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr);margin-top:52px}}
@@ -101,10 +153,10 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:820;letter-spacing:-.015em;margin:
 .job-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .job h3{font-size:19px;font-weight:800}
 .job .org{color:var(--accent);font-weight:700;font-size:15px}
-.when{font-size:12.5px;font-weight:800;letter-spacing:.05em;color:#a5c8f5;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);padding:5px 12px;border-radius:999px;white-space:nowrap}
+.when{font-size:12.5px;font-weight:800;letter-spacing:.05em;color:var(--when-text);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);padding:5px 12px;border-radius:999px;white-space:nowrap}
 .job p{color:var(--muted);font-size:15px;margin-top:10px}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
-.tag{font-size:12px;font-weight:700;color:#b9cdf0;background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.3);padding:4px 11px;border-radius:999px}
+.tag{font-size:12px;font-weight:700;color:var(--tag-text);background:rgba(129,140,248,.12);border:1px solid rgba(129,140,248,.3);padding:4px 11px;border-radius:999px}
 /* skills */
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 @media(max-width:900px){.skills-grid{grid-template-columns:repeat(2,1fr)}}
@@ -114,7 +166,7 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:820;letter-spacing:-.015em;margin:
 .skill-ico{width:46px;height:46px;border-radius:13px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);display:grid;place-items:center;font-size:21px;margin-bottom:15px}
 .skill-card h3{font-size:16.5px;font-weight:800;margin-bottom:11px}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{font-size:12.5px;font-weight:650;color:var(--muted);background:rgba(255,255,255,.045);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
+.chip{font-size:12.5px;font-weight:650;color:var(--muted);background:var(--chip-bg);border:1px solid var(--line);padding:4px 11px;border-radius:999px}
 /* projects + publications */
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 @media(max-width:820px){.grid2{grid-template-columns:1fr}}
@@ -125,7 +177,7 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:820;letter-spacing:-.015em;margin:
 .proj p{color:var(--muted);font-size:14.5px;flex:1}
 .flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:17px 0 4px;font-size:12px;font-weight:750}
 .flow i{font-style:normal;color:var(--faint)}
-.flow span{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.32);color:#bfe3fd;padding:5px 11px;border-radius:9px}
+.flow span{background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.32);color:var(--flow-text);padding:5px 11px;border-radius:9px}
 .proj-link{margin-top:18px;font-weight:750;font-size:14.5px}
 .pub-venue{font-size:13px;font-weight:750;color:var(--accent2)}
 /* education */
@@ -146,6 +198,47 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:820;letter-spacing:-.015em;margin:
 .contact-card p{color:var(--muted);max-width:560px;margin:0 auto 28px}
 footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 38px;color:var(--faint);font-size:13.5px}
 .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.btn-whatsapp{background:#0b6e5d;color:#fff;box-shadow:0 10px 28px rgba(18,140,126,.32)}
+.btn-whatsapp:hover{background:#0e7a6c}
+.btn-whatsapp svg{width:20px;height:20px;fill:currentColor;flex:0 0 auto}
+.socials a.wa:hover{color:#1ebe5d;border-color:rgba(37,211,102,.65)}
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:9px;background:#25d366;color:#06351d;font-weight:800;font-size:14.5px;padding:13px 19px;border-radius:999px;box-shadow:0 14px 34px rgba(18,140,80,.42);transition:transform .18s,box-shadow .18s}
+.wa-float:hover{text-decoration:none;transform:translateY(-3px);box-shadow:0 18px 40px rgba(18,140,80,.5)}
+.wa-float svg{width:23px;height:23px;fill:currentColor;flex:0 0 auto}
+@media(max-width:560px){.wa-float{right:16px;bottom:16px;padding:14px}.wa-float span{display:none}}
+
+/* field work gallery */
+.fw-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:860px){.fw-grid{grid-template-columns:1fr}}
+.fw-card{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.fw-card:hover{border-color:rgba(56,189,248,.45);transform:translateY(-3px)}
+.fw-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.fw-card h3{font-size:19px;font-weight:800;line-height:1.35}
+.fw-card>p{color:var(--muted);font-size:14.5px;margin-top:10px}
+.fw-gallery{display:grid;gap:8px;margin-top:18px}
+.fw-thumbs{display:grid;gap:8px}
+.fw-thumbs-2{grid-template-columns:repeat(2,1fr)}
+.fw-thumbs-3{grid-template-columns:repeat(3,1fr)}
+.fw-thumbs-4{grid-template-columns:repeat(4,1fr)}
+.fw-photo{appearance:none;border:1px solid var(--line);background:var(--surface-soft);padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;display:block;width:100%}
+.fw-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.fw-photo:hover img{transform:scale(1.04)}
+.fw-main{aspect-ratio:16/10}
+.fw-thumbs .fw-photo{aspect-ratio:4/3}
+.fw-card .tags{margin-top:16px}
+.fw-link{margin-top:auto;padding-top:18px;font-weight:750;font-size:14.5px}
+/* lightbox */
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(3,8,18,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.lightbox[hidden]{display:none}
+.lb-img{max-width:min(1100px,94vw);max-height:calc(100dvh - 150px);object-fit:contain;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-caption{color:#dbe7fa;font-size:14.5px;font-weight:650;text-align:center;margin-top:16px;max-width:900px}
+.lb-btn{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(148,184,255,.4);background:rgba(11,21,38,.85);color:#e8eefb;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:.18s}
+.lb-btn:hover{border-color:#38bdf8;color:#38bdf8}
+.lb-close{top:18px;right:18px}
+.lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+body.lb-open{overflow:hidden}
+@media(max-width:560px){.lightbox{padding:12px}.lb-img{max-width:96vw;max-height:calc(100dvh - 170px)}.lb-btn{width:42px;height:42px}.lb-prev{left:8px}.lb-next{right:8px}.lb-close{top:10px;right:10px}}
 /* reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .reveal.in{opacity:1;transform:none}
@@ -158,13 +251,22 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 38px;colo
 <nav>
   <div class="nav-in">
     <a class="logo" href="#top"><span class="logo-mark">RH</span> Md Rakibul Hasan</a>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#about">About</a>
       <a href="#experience">Experience</a>
+      <a href="#fieldwork">Field Work</a>
       <a href="#skills">Skills</a>
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
       <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.6 14.2A8.8 8.8 0 0 1 9.8 3.4a.7.7 0 0 0-.9-.9 10.4 10.4 0 1 0 12.6 12.6.7.7 0 0 0-.9-.9z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
     </div>
   </div>
 </nav>
@@ -187,6 +289,7 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 38px;colo
           <a href="https://github.com/Rakib-Hasan031" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></svg></a>
           <a href="https://scholar.google.com/citations?hl=en&user=Y-6l9K4AAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24"><path d="M12 3 1 9l4 2.2V17c0 2.2 3.1 4 7 4s7-1.8 7-4v-5.8L21 10v6h2V9zM5 13.2V11l7 3.8L19 11v2.2c0 1.6-3.1 3-7 3s-7-1.4-7-3z"/></svg></a>
           <a href="https://huggingface.co/RakibHasan031" target="_blank" rel="noopener" aria-label="Hugging Face" title="Hugging Face"><svg viewBox="0 0 24 24"><path d="M12 1.8a10.2 10.2 0 1 0 0 20.4 10.2 10.2 0 0 0 0-20.4zM8.2 10.1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7.6 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 18.6c-2.5 0-4.6-1.6-5.3-3.9h10.6c-.7 2.3-2.8 3.9-5.3 3.9z"/></svg></a>
+          <a class="wa" href="https://wa.me/8801687137712?text=Hello%20Rakib%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="WhatsApp +880 1687-137712" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg></a>
           <a href="mailto:hasanrakib373@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10 7.4L3.6 6.2h16.8zM20 8.1l-8 6-8-6V18h16z"/></svg></a>
         </div>
       </div>
@@ -237,8 +340,8 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 38px;colo
     <div class="timeline">
       <div class="job reveal"><div class="job-card">
         <div class="job-top"><div><h3>IT Field Support Engineer (Freelance)</h3><div class="org">Dispatch / field assignments · Japan</div></div><span class="when">May 2026 — Present</span></div>
-        <p>On-site IT field support assignments in Japan — hardware installation, troubleshooting and end-user support at client sites.</p>
-        <div class="tags"><span class="tag">Field Support</span><span class="tag">Hardware</span><span class="tag">Troubleshooting</span></div>
+        <p>Solo on-site dispatch assignments across Japan — SD-WAN deployments and restorations (Aruba EdgeConnect, Yamaha), IBM enterprise storage hardware work via HMC, plus hardware installation, troubleshooting and end-user support at client sites. <a href="#fieldwork">See field work ↓</a></p>
+        <div class="tags"><span class="tag">Field Support</span><span class="tag">SD-WAN</span><span class="tag">IBM Storage</span><span class="tag">Hardware</span><span class="tag">Troubleshooting</span></div>
       </div></div>
       <div class="job reveal"><div class="job-card">
         <div class="job-top"><div><h3>IT Administrator</h3><div class="org">Gildan</div></div><span class="when">Sep 2025 — Apr 2026</span></div>
@@ -260,6 +363,74 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 38px;colo
         <p>Supported undergraduate teaching and assisted faculty research in natural language processing and machine learning — work that led to my first peer-reviewed publications.</p>
         <div class="tags"><span class="tag">NLP</span><span class="tag">Machine Learning</span><span class="tag">Teaching</span><span class="tag">Research</span></div>
       </div></div>
+    </div>
+  </div></section>
+
+  <!-- FIELD WORK -->
+  <section id="fieldwork"><div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Field Work · Japan</div>
+      <h2>Onsite dispatch work, in photos</h2>
+      <p class="sec-sub">Solo field assignments across Japan since May 2026 — enterprise storage repairs, SD-WAN deployments and network restorations, documented from the client sites. Click any photo to enlarge it.</p>
+    </div>
+    <div class="fw-grid">
+      <article class="fw-card reveal">
+        <div class="fw-top"><h3>IBM DS8884: Two Failed Boot Drives, Zero Downtime</h3><span class="when">10 Dec 2026</span></div>
+        <p>Multi-part hardware repair on a production IBM DS8884 enterprise storage system: I diagnosed failed CEC boot drives (one in each frame) via HMC Manage Serviceable Events, followed the guided FRU deactivation, and hot-swapped both drives — transferring carrier rails to a bare spare — then verified the repair and let the mirrored pair resync automatically, with production live throughout. I also prepared a CEC for time-of-day battery replacement in service position.</p>
+        <div class="fw-gallery">
+          <button class="fw-photo fw-main" type="button" data-title="IBM DS8884: Two Failed Boot Drives, Zero Downtime" aria-label="Enlarge photo: Rakib beside IBM DS8884 enterprise storage frames in a data centre"><img src="images/fieldwork/ibm-ds8884-1.jpg" alt="Rakib beside IBM DS8884 enterprise storage frames in a data centre" loading="lazy" decoding="async"></button>
+          <div class="fw-thumbs fw-thumbs-4">
+            <button class="fw-photo" type="button" data-title="IBM DS8884: Two Failed Boot Drives, Zero Downtime" aria-label="Enlarge photo: IBM DS8884 enclosures with green status lights during the boot-drive repair"><img src="images/fieldwork/ibm-ds8884-2.jpg" alt="IBM DS8884 enclosures with green status lights during the boot-drive repair" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="IBM DS8884: Two Failed Boot Drives, Zero Downtime" aria-label="Enlarge photo: HMC Manage Serviceable Events screen used to diagnose the failed DS8884 boot drives"><img src="images/fieldwork/ibm-ds8884-3.jpg" alt="HMC Manage Serviceable Events screen used to diagnose the failed DS8884 boot drives" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="IBM DS8884: Two Failed Boot Drives, Zero Downtime" aria-label="Enlarge photo: HMC guided repair screen during the IBM DS8884 drive replacement"><img src="images/fieldwork/ibm-ds8884-4.jpg" alt="HMC guided repair screen during the IBM DS8884 drive replacement" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="IBM DS8884: Two Failed Boot Drives, Zero Downtime" aria-label="Enlarge photo: Inside an IBM DS8884 frame showing internal components and cabling"><img src="images/fieldwork/ibm-ds8884-5.jpg" alt="Inside an IBM DS8884 frame showing internal components and cabling" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">IBM DS8884</span><span class="tag">HMC</span><span class="tag">Enterprise Storage</span><span class="tag">Hot Swap</span><span class="tag">Data Centre</span></div>
+        <a class="fw-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7536728155408056320/" target="_blank" rel="noopener">View post on LinkedIn →</a>
+      </article>
+      <article class="fw-card reveal">
+        <div class="fw-top"><h3>IBM DS888x Diagnostic PE Package via HMC</h3><span class="when">24 Nov 2026</span></div>
+        <p>Solo server-room assignment: I collected diagnostics and generated a General PE package on an IBM DS888x through the Hardware Management Console, troubleshot a USB offload failure by formatting the media through the HMC, and delivered the package to the client.</p>
+        <div class="fw-gallery">
+          <button class="fw-photo fw-main" type="button" data-title="IBM DS888x Diagnostic PE Package via HMC" aria-label="Enlarge photo: Rakib in a server room beside IBM storage racks during the PE package assignment"><img src="images/fieldwork/ibm-pe-package-1.jpg" alt="Rakib in a server room beside IBM storage racks during the PE package assignment" loading="lazy" decoding="async"></button>
+          <div class="fw-thumbs fw-thumbs-2">
+            <button class="fw-photo" type="button" data-title="IBM DS888x Diagnostic PE Package via HMC" aria-label="Enlarge photo: Hardware Management Console screen during IBM DS888x PE package generation"><img src="images/fieldwork/ibm-pe-package-2.jpg" alt="Hardware Management Console screen during IBM DS888x PE package generation" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="IBM DS888x Diagnostic PE Package via HMC" aria-label="Enlarge photo: Rakib outside the client site in Japan"><img src="images/fieldwork/ibm-pe-package-3.jpg" alt="Rakib outside the client site in Japan" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">IBM Storage</span><span class="tag">HMC</span><span class="tag">PE Package</span><span class="tag">Troubleshooting</span></div>
+        <a class="fw-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7530881660625104896/" target="_blank" rel="noopener">View post on LinkedIn →</a>
+      </article>
+      <article class="fw-card reveal">
+        <div class="fw-top"><h3>SD-WAN Restoration: Aruba EdgeConnect + Yamaha RT107e</h3><span class="when">23 Jul 2026</span></div>
+        <p>I installed and configured SD-WAN equipment (Aruba EdgeConnect and Yamaha RT107e), replaced a faulty Yamaha router and a failed PoE adapter, and worked with the remote engineering team to troubleshoot a site with no connectivity until internet service was restored.</p>
+        <div class="fw-gallery">
+          <button class="fw-photo fw-main" type="button" data-title="SD-WAN Restoration: Aruba EdgeConnect + Yamaha RT107e" aria-label="Enlarge photo: Network rack with SD-WAN equipment and cabling at the client site"><img src="images/fieldwork/sdwan-restoration-1.jpg" alt="Network rack with SD-WAN equipment and cabling at the client site" loading="lazy" decoding="async"></button>
+          <div class="fw-thumbs fw-thumbs-4">
+            <button class="fw-photo" type="button" data-title="SD-WAN Restoration: Aruba EdgeConnect + Yamaha RT107e" aria-label="Enlarge photo: Closer view of the network rack during the SD-WAN restoration"><img src="images/fieldwork/sdwan-restoration-2.jpg" alt="Closer view of the network rack during the SD-WAN restoration" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="SD-WAN Restoration: Aruba EdgeConnect + Yamaha RT107e" aria-label="Enlarge photo: Client-site rack with network equipment during troubleshooting"><img src="images/fieldwork/sdwan-restoration-3.jpg" alt="Client-site rack with network equipment during troubleshooting" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="SD-WAN Restoration: Aruba EdgeConnect + Yamaha RT107e" aria-label="Enlarge photo: Rakib outside the client building in Japan"><img src="images/fieldwork/sdwan-restoration-4.jpg" alt="Rakib outside the client building in Japan" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="SD-WAN Restoration: Aruba EdgeConnect + Yamaha RT107e" aria-label="Enlarge photo: Laptop by a window during the SD-WAN restoration assignment"><img src="images/fieldwork/sdwan-restoration-5.jpg" alt="Laptop by a window during the SD-WAN restoration assignment" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">SD-WAN</span><span class="tag">Aruba EdgeConnect</span><span class="tag">Yamaha</span><span class="tag">Network Restoration</span></div>
+        <a class="fw-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7486010280297369600/" target="_blank" rel="noopener">View post on LinkedIn →</a>
+      </article>
+      <article class="fw-card reveal">
+        <div class="fw-top"><h3>Solo SD-WAN Deployment in Japan</h3><span class="when">15 Jul 2026</span></div>
+        <p>Solo dispatch assignment: I installed the SD-WAN device, configured the Aruba EdgeConnect and Yamaha router, managed the cabling, and completed final connectivity verification at the client site.</p>
+        <div class="fw-gallery">
+          <button class="fw-photo fw-main" type="button" data-title="Solo SD-WAN Deployment in Japan" aria-label="Enlarge photo: Rakib beside the installed SD-WAN equipment and his laptop at the client site"><img src="images/fieldwork/sdwan-deployment-1.jpg" alt="Rakib beside the installed SD-WAN equipment and his laptop at the client site" loading="lazy" decoding="async"></button>
+          <div class="fw-thumbs fw-thumbs-3">
+            <button class="fw-photo" type="button" data-title="Solo SD-WAN Deployment in Japan" aria-label="Enlarge photo: SD-WAN network devices and patch cabling on metal shelving"><img src="images/fieldwork/sdwan-deployment-2.jpg" alt="SD-WAN network devices and patch cabling on metal shelving" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="Solo SD-WAN Deployment in Japan" aria-label="Enlarge photo: Installed SD-WAN equipment and cabling on client-site shelving"><img src="images/fieldwork/sdwan-deployment-3.jpg" alt="Installed SD-WAN equipment and cabling on client-site shelving" loading="lazy" decoding="async"></button>
+            <button class="fw-photo" type="button" data-title="Solo SD-WAN Deployment in Japan" aria-label="Enlarge photo: Close-up of network device ports and patch cables during deployment"><img src="images/fieldwork/sdwan-deployment-4.jpg" alt="Close-up of network device ports and patch cables during deployment" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="tags"><span class="tag">SD-WAN</span><span class="tag">Deployment</span><span class="tag">Cable Management</span><span class="tag">Field Engineer</span></div>
+        <a class="fw-link" href="https://www.linkedin.com/feed/update/urn:li:activity:7483153720059322370/" target="_blank" rel="noopener">View post on LinkedIn →</a>
+      </article>
     </div>
   </div></section>
 
@@ -358,10 +529,11 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 38px;colo
     <div class="contact-card reveal">
       <div class="sec-tag">Contact</div>
       <h2>Let's build reliable systems together</h2>
-      <p>I'm open to cloud operations, infrastructure and technical support roles, as well as research collaboration in NLP and machine learning. The fastest way to reach me is email or LinkedIn.</p>
+      <p>I'm open to cloud operations, infrastructure and technical support roles, as well as research collaboration in NLP and machine learning. The fastest way to reach me is email, LinkedIn or WhatsApp.</p>
       <div class="hero-btns" style="justify-content:center;margin:0">
         <a class="btn btn-primary" href="mailto:hasanrakib373@gmail.com">✉️ hasanrakib373@gmail.com</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/rakibhasan031/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/8801687137712?text=Hello%20Rakib%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg> WhatsApp · +880 1687-137712</a>
       </div>
     </div>
   </div></section>
@@ -372,12 +544,122 @@ footer{margin-top:76px;border-top:1px solid var(--line);padding:30px 0 38px;colo
   <span><a href="https://github.com/Rakib-Hasan031" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/rakibhasan031/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://scholar.google.com/citations?hl=en&user=Y-6l9K4AAAAJ" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://huggingface.co/RakibHasan031" target="_blank" rel="noopener">Hugging Face</a></span>
 </div></footer>
 
+<a class="wa-float" href="https://wa.me/8801687137712?text=Hello%20Rakib%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener" aria-label="Chat with Rakib on WhatsApp, +880 1687-137712" title="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg><span>WhatsApp</span></a>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Field work photo viewer">
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close photo viewer">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  <div class="lb-caption" id="lbCaption"></div>
+</div>
+
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
 const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Theme toggle (initial theme set in <head> to avoid a flash)
+const themeToggle = document.getElementById('themeToggle');
+function syncThemeButton() {
+  const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+  themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  themeToggle.title = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+}
+syncThemeButton();
+themeToggle.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try { localStorage.setItem('theme', next); } catch (e) {}
+  syncThemeButton();
+});
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (err) {}
+  if (saved !== 'light' && saved !== 'dark') {
+    document.documentElement.setAttribute('data-theme', e.matches ? 'light' : 'dark');
+    syncThemeButton();
+  }
+});
+
+// Mobile menu
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuBtn.classList.toggle('open', open);
+  menuBtn.setAttribute('aria-expanded', String(open));
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuBtn.addEventListener('click', e => { e.stopPropagation(); setMenu(!navLinks.classList.contains('open')); });
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('click', e => {
+  if (navLinks.classList.contains('open') && !e.target.closest('nav')) setMenu(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+// Highlight the nav link for the section currently in view
+const navAnchors = [...navLinks.querySelectorAll('a[href^="#"]')];
+const sectionObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    navAnchors.forEach(a => {
+      const isActive = a.getAttribute('href') === '#' + entry.target.id;
+      a.classList.toggle('active', isActive);
+      if (isActive) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  });
+}, { rootMargin: '-38% 0px -55% 0px', threshold: 0 });
+navAnchors.forEach(a => {
+  const section = document.querySelector(a.getAttribute('href'));
+  if (section) sectionObserver.observe(section);
+});
+
+// Field work lightbox (all gallery photos, in page order)
+const fwPhotos = [...document.querySelectorAll('.fw-photo')];
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCaption = document.getElementById('lbCaption');
+let lbIndex = 0;
+let lbReturnFocus = null;
+function lbShow(i) {
+  lbIndex = (i + fwPhotos.length) % fwPhotos.length;
+  const btn = fwPhotos[lbIndex];
+  const img = btn.querySelector('img');
+  lbImg.src = img.getAttribute('src');
+  lbImg.alt = img.alt;
+  lbCaption.textContent = btn.dataset.title + ' — photo ' + (lbIndex + 1) + ' / ' + fwPhotos.length;
+  [lbIndex - 1, lbIndex + 1].forEach(n => {
+    const p = fwPhotos[(n + fwPhotos.length) % fwPhotos.length];
+    if (p) { const pre = new Image(); pre.src = p.querySelector('img').getAttribute('src'); }
+  });
+}
+function lbOpen(i, trigger) {
+  lbReturnFocus = trigger || null;
+  lbShow(i);
+  lightbox.hidden = false;
+  document.body.classList.add('lb-open');
+  document.getElementById('lbClose').focus();
+}
+function lbClose() {
+  lightbox.hidden = true;
+  document.body.classList.remove('lb-open');
+  lbImg.removeAttribute('src');
+  if (lbReturnFocus) lbReturnFocus.focus();
+}
+fwPhotos.forEach((btn, i) => btn.addEventListener('click', () => lbOpen(i, btn)));
+document.getElementById('lbClose').addEventListener('click', lbClose);
+document.getElementById('lbPrev').addEventListener('click', () => lbShow(lbIndex - 1));
+document.getElementById('lbNext').addEventListener('click', () => lbShow(lbIndex + 1));
+lightbox.addEventListener('click', e => { if (e.target === lightbox) lbClose(); });
+document.addEventListener('keydown', e => {
+  if (lightbox.hidden) return;
+  if (e.key === 'Escape') lbClose();
+  else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+  else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
+});
 </script>
 </body>
 </html>
