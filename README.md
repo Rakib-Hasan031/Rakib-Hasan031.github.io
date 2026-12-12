@@ -1,0 +1,23 @@
+# Md Rakibul Hasan — Portfolio
+
+Personal portfolio website of **Md Rakibul Hasan**, IT Infrastructure & Cloud Operations Engineer and NLP/ML researcher based in Tottori, Japan.
+
+**Live site:** https://rakib-hasan031.github.io/
+
+## About
+
+- 5+ years operating AWS & Azure platforms in a 24/7 NOC (Ding), data-centre administration (Gildan), telecom VoLTE network operations (Ericsson), and IT field support in Japan.
+- B.Sc. in Electronic and Telecommunication Engineering, East West University — CGPA 3.90/4.00, Merit Scholarship, Dean's List.
+- Peer-reviewed publications in MDPI *Technologies* (2023) and IEEE IC4ME2 (2019).
+
+## Tech
+
+Single-page static site — plain HTML, CSS and JavaScript in `index.html`, no build step. Hosted with GitHub Pages.
+
+## Links
+
+- LinkedIn: https://www.linkedin.com/in/rakibhasan031/
+- GitHub: https://github.com/Rakib-Hasan031
+- Google Scholar: https://scholar.google.com/citations?hl=en&user=Y-6l9K4AAAAJ
+- Hugging Face: https://huggingface.co/RakibHasan031
+- Email: hasanrakib373@gmail.com
