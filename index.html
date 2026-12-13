@@ -86,7 +86,7 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:var(-
 .menu-btn.open span:nth-child(3){transform:translateY(-7.2px) rotate(-45deg)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 section[id]{scroll-margin-top:86px}
-@media(max-width:980px){
+@media(max-width:1140px){
   .menu-btn{display:grid}
   .nav-links{position:absolute;top:calc(100% + 10px);left:14px;right:14px;margin:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;background:var(--nav-panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--panel-shadow);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .22s ease,visibility .22s}
   .nav-links.open{opacity:1;visibility:visible;transform:none}
@@ -242,6 +242,37 @@ body.lb-open{overflow:hidden}
 /* reveal */
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .reveal.in{opacity:1;transform:none}
+
+/* Certificates */
+.cert-filters{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 26px}
+.cert-filter{font:inherit;font-size:14px;font-weight:700;color:var(--muted);background:var(--chip-bg);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer;transition:all .18s}
+.cert-filter:hover{color:var(--text);border-color:var(--accent)}
+.cert-filter.active{color:#06101f;background:var(--grad);border-color:transparent}
+[data-theme="light"] .cert-filter.active{color:#fff}
+.cert-filter .n{opacity:.75;font-weight:600}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cert-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.cert-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.5);box-shadow:var(--shadow)}
+.cert-card.hide{display:none}
+.cert-thumb{position:relative;display:block;aspect-ratio:4/3;background:var(--surface-soft);overflow:hidden}
+.cert-thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.cert-thumb.course img{object-fit:contain;object-position:center;padding:10px;background:#fff}
+.cert-mono{position:absolute;inset:0;display:grid;place-items:center;font-size:52px;font-weight:900;letter-spacing:2px;color:var(--accent);background:linear-gradient(150deg,rgba(56,189,248,.16),rgba(129,140,248,.14) 55%,rgba(52,211,153,.12))}
+.cert-badge{position:absolute;top:12px;left:12px;background:var(--badge-bg);color:var(--badge-text);border:1px solid var(--line);font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:5px 11px;border-radius:999px}
+.cert-open{position:absolute;right:12px;bottom:12px;background:rgba(6,16,31,.85);color:#bfe3fd;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;opacity:0;transform:translateY(4px);transition:all .18s}
+.cert-thumb:hover .cert-open{opacity:1;transform:none}
+.cert-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cert-body h3{font-size:16.5px;line-height:1.4}
+.cert-body p{color:var(--muted);font-size:13.5px;line-height:1.55}
+.cert-cred{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px !important;color:var(--faint) !important;word-break:break-all}
+.cert-actions{display:flex;gap:10px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+.cert-btn{font-size:13.5px;font-weight:700;color:var(--accent);border:1px solid rgba(56,189,248,.5);padding:8px 16px;border-radius:999px;transition:all .18s}
+.cert-btn:hover{background:rgba(56,189,248,.14);text-decoration:none}
+.cert-btn.primary{background:var(--grad);color:#06101f;border-color:transparent}
+[data-theme="light"] .cert-btn.primary{color:#fff}
+.cert-btn.primary:hover{filter:brightness(1.08)}
+@media(max-width:900px){.cert-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.cert-grid{grid-template-columns:1fr}.cert-thumb{aspect-ratio:16/10}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -259,6 +290,7 @@ body.lb-open{overflow:hidden}
       <a href="#projects">Projects</a>
       <a href="#publications">Publications</a>
       <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
       <a class="nav-cta" href="#contact">Contact</a>
     </div>
     <div class="nav-actions">
@@ -517,10 +549,172 @@ body.lb-open{overflow:hidden}
         <div class="tags"><span class="tag">Merit Scholarship</span><span class="tag">Dean's List</span><span class="tag">CGPA 3.90/4.00</span></div>
       </div>
       <div class="card reveal">
-        <div class="cert"><div class="cert-ico">🏅</div><div><b>Professional Cloud Network Engineer</b><span>Certification · 2024</span></div></div>
+        <div class="cert"><div class="cert-ico">🏅</div><div><b>Networking in Google Cloud: Fundamentals</b><span>Google Cloud Skills Boost · 2024</span></div></div>
         <div class="cert"><div class="cert-ico">☁️</div><div><b>Cloud Operations on AWS</b><span>Certification · 2023</span></div></div>
         <div class="cert"><div class="cert-ico">🎓</div><div><b>Merit Scholarship — East West University</b><span>2017 &amp; 2018</span></div></div>
       </div>
+    </div>
+  </div></section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates"><div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Certificates &amp; Documents</div>
+      <h2>Credentials, verified</h2>
+      <p class="sec-sub">Academic certificates and transcripts, merit scholarships, experience letters, and 17 course certificates with verification links — click any document to view the full PDF.</p>
+    </div>
+    <div class="cert-filters reveal" role="tablist" aria-label="Filter certificates">
+      <button class="cert-filter active" type="button" data-filter="all">All <span class="n">29</span></button>
+      <button class="cert-filter" type="button" data-filter="academic">Academic <span class="n">8</span></button>
+      <button class="cert-filter" type="button" data-filter="experience">Experience <span class="n">4</span></button>
+      <button class="cert-filter" type="button" data-filter="courses">Courses &amp; Certifications <span class="n">17</span></button>
+    </div>
+    <div class="cert-grid">
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/bsc-certificate.pdf" target="_blank" rel="noopener" aria-label="View B.Sc. Certificate PDF"><img src="images/certificates/bsc-certificate.jpg" alt="B.Sc. Certificate preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>B.Sc. Certificate</h3><p>East West University · Electronic &amp; Telecommunication Engineering · 2019</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/bsc-certificate.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/bsc-certificate.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/bsc-transcript.pdf" target="_blank" rel="noopener" aria-label="View B.Sc. Transcript PDF"><img src="images/certificates/bsc-transcript.jpg" alt="B.Sc. Transcript preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>B.Sc. Transcript</h3><p>East West University · CGPA 3.90/4.00 · 145 credits</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/bsc-transcript.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/bsc-transcript.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/merit-scholarship-2018.pdf" target="_blank" rel="noopener" aria-label="View Merit Scholarship Certificate 2018 PDF"><img src="images/certificates/merit-scholarship-2018.jpg" alt="Merit Scholarship Certificate 2018 preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>Merit Scholarship Certificate 2018</h3><p>East West University · Academic excellence</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/merit-scholarship-2018.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/merit-scholarship-2018.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/merit-scholarship-2017.pdf" target="_blank" rel="noopener" aria-label="View Merit Scholarship Certificate 2017 PDF"><img src="images/certificates/merit-scholarship-2017.jpg" alt="Merit Scholarship Certificate 2017 preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>Merit Scholarship Certificate 2017</h3><p>East West University · Academic excellence</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/merit-scholarship-2017.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/merit-scholarship-2017.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/medium-of-instruction.pdf" target="_blank" rel="noopener" aria-label="View Medium of Instruction Certificate PDF"><img src="images/certificates/medium-of-instruction.jpg" alt="Medium of Instruction Certificate preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>Medium of Instruction Certificate</h3><p>East West University Registrar · English-medium · 2019</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/medium-of-instruction.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/medium-of-instruction.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/hsc-certificate.pdf" target="_blank" rel="noopener" aria-label="View HSC Certificate PDF"><img src="images/certificates/hsc-certificate.jpg" alt="HSC Certificate preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>HSC Certificate</h3><p>Higher Secondary Certificate · Bangladesh</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/hsc-certificate.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/hsc-certificate.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/hsc-transcript.pdf" target="_blank" rel="noopener" aria-label="View HSC Transcript PDF"><img src="images/certificates/hsc-transcript.jpg" alt="HSC Transcript preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>HSC Transcript</h3><p>Higher Secondary · Academic transcript</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/hsc-transcript.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/hsc-transcript.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="academic">
+        <a class="cert-thumb" href="documents/ssc-certificate.pdf" target="_blank" rel="noopener" aria-label="View SSC Certificate PDF"><img src="images/certificates/ssc-certificate.jpg" alt="SSC Certificate preview" loading="lazy"><span class="cert-badge">Academic</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>SSC Certificate</h3><p>Secondary School Certificate · Bangladesh</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/ssc-certificate.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/ssc-certificate.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="experience">
+        <a class="cert-thumb" href="documents/ding-experience-certificate.pdf" target="_blank" rel="noopener" aria-label="View Ding — Experience Certificate PDF"><img src="images/certificates/ding-experience-certificate.jpg" alt="Ding — Experience Certificate preview" loading="lazy"><span class="cert-badge">Experience</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>Ding — Experience Certificate</h3><p>Network Operations Engineer · Feb 2020 — Sep 2025</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/ding-experience-certificate.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/ding-experience-certificate.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="experience">
+        <a class="cert-thumb" href="documents/gildan-experience-letter.pdf" target="_blank" rel="noopener" aria-label="View Gildan — Experience Letter PDF"><img src="images/certificates/gildan-experience-letter.jpg" alt="Gildan — Experience Letter preview" loading="lazy"><span class="cert-badge">Experience</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>Gildan — Experience Letter</h3><p>IT Administrator · Data centre &amp; internal IT</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/gildan-experience-letter.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/gildan-experience-letter.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="experience">
+        <a class="cert-thumb" href="documents/gta-experience-certificate.pdf" target="_blank" rel="noopener" aria-label="View Graduate Teaching Assistant (GTA) PDF"><img src="images/certificates/gta-experience-certificate.jpg" alt="Graduate Teaching Assistant (GTA) preview" loading="lazy"><span class="cert-badge">Experience</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>Graduate Teaching Assistant (GTA)</h3><p>East West University · Teaching experience</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/gta-experience-certificate.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/gta-experience-certificate.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="experience">
+        <a class="cert-thumb" href="documents/uta-experience-certificate.pdf" target="_blank" rel="noopener" aria-label="View Undergraduate Teaching Assistant (UTA) PDF"><img src="images/certificates/uta-experience-certificate.jpg" alt="Undergraduate Teaching Assistant (UTA) preview" loading="lazy"><span class="cert-badge">Experience</span><span class="cert-open">View PDF ↗</span></a>
+        <div class="cert-body"><h3>Undergraduate Teaching Assistant (UTA)</h3><p>East West University · Teaching experience</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="documents/uta-experience-certificate.pdf" target="_blank" rel="noopener">View document</a><a class="cert-btn" href="documents/uta-experience-certificate.pdf" download>Download</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-kanz-guinness.jpg" alt="Guinness World Record — AI Training Hackathon certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Guinness World Record — AI Training Hackathon</h3><p>Kanz · Jul 2026</p><p class="cert-cred">Credential ID: KANZ-GWR-6C2263FC50</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://ka.nz/certificate/KANZ-GWR-6C2263FC50?certificate_type=gwr2&amp;recipient_name=Md+Rakibul+Hasan&amp;issue_date=July+15%2C+2026&amp;certificate_id=KANZ-GWR-6C2263FC50" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-kanz-participation.jpg" alt="Kanz AI Training Hackathon — Certificate of Participation certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Kanz AI Training Hackathon — Certificate of Participation</h3><p>Kanz · Jul 2026</p><p class="cert-cred">Credential ID: KANZ-ATT-72168268F3</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://ka.nz/certificate/KANZ-ATT-72168268F3?certificate_type=participation&amp;recipient_name=Md+Rakibul+Hasan&amp;issue_date=July+15%2C+2026&amp;certificate_id=KANZ-ATT-72168268F3" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><span class="cert-mono" aria-hidden="true">GC</span><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Networking in Google Cloud: Fundamentals</h3><p>Google Cloud Skills Boost · Nov 2024</p><p class="cert-cred">Credential ID: 12644775</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.skills.google/public_profiles/651403d3-7026-4a74-b8bd-0c532d37e9f2/badges/12644775" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><span class="cert-mono" aria-hidden="true">GC</span><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Automate Deployment and Manage Traffic on a Google Cloud Network</h3><p>Google Cloud Skills Boost · Nov 2024</p><p class="cert-cred">Credential ID: 12570519</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.skills.google/public_profiles/651403d3-7026-4a74-b8bd-0c532d37e9f2/badges/12570519" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><span class="cert-mono" aria-hidden="true">GC</span><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Google Cloud Fundamentals: Core Infrastructure</h3><p>Google Cloud Skills Boost · Oct 2024</p><p class="cert-cred">Credential ID: 12326538</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.skills.google/public_profiles/651403d3-7026-4a74-b8bd-0c532d37e9f2/badges/12326538" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-aws-cloud-operations.jpg" alt="Cloud Operations on AWS certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Cloud Operations on AWS</h3><p>AWS Training and Certifications · Dec 2023</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.aws.training/Transcript/CompletionCertificateHtml?transcriptid=52P9DeMBa02nkugg_-MFzA2" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-aws-eks.jpg" alt="Running Containers on Amazon EKS certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Running Containers on Amazon EKS</h3><p>AWS Training and Certifications · Dec 2023</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.aws.training/Transcript/CompletionCertificateHtml?transcriptid=QToQcBck5U-itWLvajF5hA2" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-aws-mlops.jpg" alt="MLOps Engineering on AWS certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>MLOps Engineering on AWS</h3><p>AWS Training and Certifications · Nov 2023</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.aws.training/Transcript/CompletionCertificateHtml?transcriptid=7CatX6uU30Gnxtm2vEGdkw2" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-aws-cloud-practitioner.jpg" alt="AWS Cloud Practitioner Essentials certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>AWS Cloud Practitioner Essentials</h3><p>AWS Training and Certifications · Aug 2021</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.linkedin.com/in/rakibhasan031/details/certifications/" target="_blank" rel="noopener">View on LinkedIn ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><span class="cert-mono" aria-hidden="true">WU</span><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Scientific Computing and Python for Data Science</h3><p>WorldQuant University · Dec 2019</p><p class="cert-cred">Credential ID: Applied Data Science Module: Unit I</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://wqu.thedataincubator.com/certificate/6646076975087616" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-ibm-data-analysis.jpg" alt="Data Analysis with Python certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Data Analysis with Python</h3><p>IBM · Coursera · Sep 2019</p><p class="cert-cred">Credential ID: DE5KZ6NZL289</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.coursera.org/account/accomplishments/verify/DE5KZ6NZL289" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-ibm-sql.jpg" alt="Databases and SQL for Data Science certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Databases and SQL for Data Science</h3><p>IBM · Coursera · Sep 2019</p><p class="cert-cred">Credential ID: 6GMPFUBJWBF5</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.coursera.org/account/accomplishments/verify/6GMPFUBJWBF5" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-ibm-python.jpg" alt="Python for Data Science and AI certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Python for Data Science and AI</h3><p>IBM · Coursera · Sep 2019</p><p class="cert-cred">Credential ID: QREUWTC6G5J3</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.coursera.org/account/accomplishments/verify/QREUWTC6G5J3" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-structuring-ml.jpg" alt="Structuring Machine Learning Projects certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Structuring Machine Learning Projects</h3><p>Coursera · DeepLearning.AI · Sep 2019</p><p class="cert-cred">Credential ID: 8CUBXNL6KY9N</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.coursera.org/account/accomplishments/verify/8CUBXNL6KY9N" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-neural-networks.jpg" alt="Neural Networks and Deep Learning certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Neural Networks and Deep Learning</h3><p>Coursera · DeepLearning.AI · Aug 2019</p><p class="cert-cred">Credential ID: Y63NBBPPKH64</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.coursera.org/account/accomplishments/verify/Y63NBBPPKH64" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><span class="cert-mono" aria-hidden="true">U</span><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Natural Language Processing with NLTK</h3><p>Udemy</p><p class="cert-cred">Credential ID: UC-ZERY06SU</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://www.udemy.com/certificate/UC-ZERY06SU/" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
+      <article class="cert-card reveal" data-cat="courses">
+        <div class="cert-thumb course"><img src="images/certificates/course-elements-of-ai.jpg" alt="Elements of AI certificate" loading="lazy"><span class="cert-badge">Course</span></div>
+        <div class="cert-body"><h3>Elements of AI</h3><p>University of Helsinki · Aug 2019</p>
+        <div class="cert-actions"><a class="cert-btn primary" href="https://certificates.mooc.fi/validate/58me7sll4eb" target="_blank" rel="noopener">Verify credential ↗</a></div></div>
+      </article>
     </div>
   </div></section>
 
@@ -660,6 +854,23 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') lbShow(lbIndex - 1);
   else if (e.key === 'ArrowRight') lbShow(lbIndex + 1);
 });
+</script>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.cert-filter');
+  var cards=document.querySelectorAll('.cert-card');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('active');});
+    b.classList.add('active');
+    var f=b.getAttribute('data-filter');
+    cards.forEach(function(c){
+      var show=(f==='all'||c.getAttribute('data-cat')===f);
+      c.classList.toggle('hide',!show);
+      if(show){c.classList.add('in');}
+    });
+  });});
+})();
 </script>
 </body>
 </html>

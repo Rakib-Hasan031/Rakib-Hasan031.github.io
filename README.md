@@ -12,10 +12,11 @@ Personal portfolio website of **Md Rakibul Hasan**, IT Infrastructure & Cloud Op
 
 ## Features
 
-- Sticky menu with shortcuts to every section (About, Experience, Field Work, Skills, Projects, Publications, Education, Contact), mobile hamburger menu, active-section highlighting.
+- Sticky menu with shortcuts to every section (About, Experience, Field Work, Skills, Projects, Publications, Education, Certificates, Contact), mobile hamburger menu, active-section highlighting.
 - Dark/light theme toggle with saved preference.
 - Field Work photo gallery from onsite dispatch assignments in Japan (SD-WAN deployments, IBM enterprise storage), with lightbox.
 - WhatsApp contact buttons.
+- Certificates & Documents section with filter tabs: academic certificates/transcripts, merit scholarships, experience letters (PDFs in `documents/` with previews), and 17 course certificates with verification links.
 
 ## Tech
 
